@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Виза в 40+ стран от 7 дней — с одобрением 74%</title>
+<meta name="description" content="Оформляем визы в 40+ стран от 7 дней: подбираем тип визы, собираем документы, заполняем анкету и записываем на подачу. 74% одобрений. Бесплатная консультация за 15 минут.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Виза в 40+ стран от 7 дней — с одобрением 74%">
+<meta property="og:description" content="Собираем документы, заполняем анкету и записываем на подачу. Если откажут из-за нашей ошибки — повторный пакет за наш счёт.">
+<meta property="og:locale" content="ru_RU">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230C0C0C'/><g fill='none' stroke='%23D8B45C' stroke-linecap='round'><path d='M21.5 7.5a10.5 10.5 0 100 18' stroke-width='3'/><circle cx='17.5' cy='14.5' r='6.6' stroke-width='1'/><path d='M10.9 14.5h13.2' stroke-width='1'/><path d='M16.2 14.5v12' stroke-width='3'/><path d='M16.2 14.5h3.6a4 4 0 010 8h-3.6' stroke-width='3'/></g></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#zayavka">Перейти к форме заявки</a>
+
+<!-- Спрайт флагов. Упрощённые силуэты — на 22px детали всё равно не читаются,
+     узнаваемость даёт цветовая композиция. Ни одного внешнего запроса. -->
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <!-- Золотой градиент логотипа: блик → основное золото → тень -->
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F2E0AC"/>
+    <stop offset=".42" stop-color="#D8B45C"/>
+    <stop offset=".72" stop-color="#C39C3E"/>
+    <stop offset="1" stop-color="#9C7719"/>
+  </linearGradient>
+
+  <!-- Вырез вокруг «P»: в оригинале букву отделяет объём, в плоском векторе — зазор -->
+  <!-- Запасной знак, если logo.png не положили: «C» с глобусом.
+       Намеренно без «P» — на 30 пикселях буква превращается в пятно. -->
+  <symbol id="logo-mark" viewBox="0 0 40 40">
+    <g fill="none" stroke="url(#gold)">
+      <path d="M28.8 5.6a17.2 17.2 0 100 28.8" stroke-width="4.3" stroke-linecap="round"/>
+      <circle cx="20.6" cy="20" r="11.4" stroke-width="1.3"/>
+      <ellipse cx="20.6" cy="20" rx="4.8" ry="11.4" stroke-width=".95"/>
+      <path d="M9.2 20h22.8M11.4 13.7h18.4M11.4 26.3h18.4" stroke-width=".95"/>
+    </g>
+  </symbol>
+
+  <symbol id="uj" viewBox="0 0 24 16">
+    <rect width="24" height="16" fill="#012169"/>
+    <path d="M0 0l24 16M24 0L0 16" stroke="#fff" stroke-width="3.2"/>
+    <path d="M0 0l24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.8"/>
+    <path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5.3"/>
+    <path d="M12 0v16M0 8h24" stroke="#C8102E" stroke-width="3.2"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 10 10"><path d="M5 0l1.18 3.63h3.82l-3.09 2.24 1.18 3.63L5 7.26 1.91 9.5l1.18-3.63L0 3.63h3.82z"/></symbol>
+
+  <symbol id="f-de" viewBox="0 0 24 16"><rect width="24" height="16" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#DD0000"/><rect y="10.67" width="24" height="5.33" fill="#FFCE00"/></symbol>
+  <symbol id="f-fr" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="8" height="16" fill="#002395"/><rect x="16" width="8" height="16" fill="#ED2939"/></symbol>
+  <symbol id="f-it" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="8" height="16" fill="#009246"/><rect x="16" width="8" height="16" fill="#CE2B37"/></symbol>
+  <symbol id="f-es" viewBox="0 0 24 16"><rect width="24" height="16" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/></symbol>
+  <symbol id="f-gr" viewBox="0 0 24 16"><rect width="24" height="16" fill="#0D5EAF"/><g fill="#fff"><rect y="1.78" width="24" height="1.78"/><rect y="5.33" width="24" height="1.78"/><rect y="8.89" width="24" height="1.78"/><rect y="12.44" width="24" height="1.78"/></g><rect width="8.9" height="8.9" fill="#0D5EAF"/><path d="M4.45 0v8.9M0 4.45h8.9" stroke="#fff" stroke-width="1.78"/></symbol>
+  <symbol id="f-cz" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect y="8" width="24" height="8" fill="#D7141A"/><path d="M0 0l10 8-10 8z" fill="#11457E"/></symbol>
+  <symbol id="f-pl" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect y="8" width="24" height="8" fill="#DC143C"/></symbol>
+  <symbol id="f-nl" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="24" height="5.33" fill="#AE1C28"/><rect y="10.67" width="24" height="5.33" fill="#21468B"/></symbol>
+  <symbol id="f-pt" viewBox="0 0 24 16"><rect width="24" height="16" fill="#DA291C"/><rect width="9.6" height="16" fill="#046A38"/><circle cx="9.6" cy="8" r="3.1" fill="#FFE900"/><circle cx="9.6" cy="8" r="1.7" fill="#fff"/><circle cx="9.6" cy="8" r="1" fill="#DA291C"/></symbol>
+  <symbol id="f-gb" viewBox="0 0 24 16"><use href="#uj" width="24" height="16"/></symbol>
+  <symbol id="f-ch" viewBox="0 0 24 16"><rect width="24" height="16" fill="#D52B1E"/><path d="M12 3.6v8.8M7.6 8h8.8" stroke="#fff" stroke-width="2.6"/></symbol>
+  <symbol id="f-at" viewBox="0 0 24 16"><rect width="24" height="16" fill="#ED2939"/><rect y="5.33" width="24" height="5.34" fill="#fff"/></symbol>
+
+  <symbol id="f-us" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><g fill="#B22234"><rect width="24" height="1.23"/><rect y="2.46" width="24" height="1.23"/><rect y="4.92" width="24" height="1.23"/><rect y="7.38" width="24" height="1.23"/><rect y="9.85" width="24" height="1.23"/><rect y="12.31" width="24" height="1.23"/><rect y="14.77" width="24" height="1.23"/></g><rect width="10" height="8.61" fill="#3C3B6E"/><g fill="#fff"><circle cx="2" cy="1.7" r=".5"/><circle cx="5" cy="1.7" r=".5"/><circle cx="8" cy="1.7" r=".5"/><circle cx="3.5" cy="3.4" r=".5"/><circle cx="6.5" cy="3.4" r=".5"/><circle cx="2" cy="5.1" r=".5"/><circle cx="5" cy="5.1" r=".5"/><circle cx="8" cy="5.1" r=".5"/><circle cx="3.5" cy="6.9" r=".5"/><circle cx="6.5" cy="6.9" r=".5"/></g></symbol>
+  <symbol id="f-ca" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="6" height="16" fill="#D80621"/><rect x="18" width="6" height="16" fill="#D80621"/><path d="M12 3.2l.85 2.1 1.8-.85-.65 2.2 1.8.3-1.45 1.35.5 1.25-1.85-.4-.15 2.35h-1.6l-.15-2.35-1.85.4.5-1.25L8.2 6.95l1.8-.3-.65-2.2 1.8.85z" fill="#D80621"/></symbol>
+  <symbol id="f-mx" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="8" height="16" fill="#006847"/><rect x="16" width="8" height="16" fill="#CE1126"/><circle cx="12" cy="8" r="2" fill="none" stroke="#8C6239" stroke-width=".9"/></symbol>
+  <symbol id="f-br" viewBox="0 0 24 16"><rect width="24" height="16" fill="#009C3B"/><path d="M12 2.2L21.8 8 12 13.8 2.2 8z" fill="#FFDF00"/><circle cx="12" cy="8" r="3.3" fill="#002776"/><path d="M9 7c2-.8 4.2-.6 6 .5" stroke="#fff" stroke-width=".85" fill="none"/></symbol>
+  <symbol id="f-ar" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="24" height="5.33" fill="#74ACDF"/><rect y="10.67" width="24" height="5.33" fill="#74ACDF"/><circle cx="12" cy="8" r="1.8" fill="#F6B40E"/></symbol>
+
+  <symbol id="f-cn" viewBox="0 0 24 16"><rect width="24" height="16" fill="#DE2910"/><use href="#star" x="2.2" y="1.9" width="5.2" height="5.2" fill="#FFDE00"/><g fill="#FFDE00"><circle cx="9.1" cy="1.9" r=".6"/><circle cx="10.8" cy="3.5" r=".6"/><circle cx="10.8" cy="5.9" r=".6"/><circle cx="9.1" cy="7.5" r=".6"/></g></symbol>
+  <symbol id="f-jp" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4.3" fill="#BC002D"/></symbol>
+  <symbol id="f-kr" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4.2" fill="#0047A0"/><path d="M7.8 8a2.1 2.1 0 014.2 0 2.1 2.1 0 004.2 0 4.2 4.2 0 00-8.4 0z" fill="#CD2E3A"/><g stroke="#000" stroke-width=".65"><path d="M2.8 3.2h3M2.8 4.5h3M2.8 5.8h3M18.2 3.2h3M18.2 4.5h3M18.2 5.8h3M2.8 10.2h3M2.8 11.5h3M2.8 12.8h3M18.2 10.2h3M18.2 11.5h3M18.2 12.8h3"/></g></symbol>
+  <symbol id="f-in" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="24" height="5.33" fill="#FF9933"/><rect y="10.67" width="24" height="5.33" fill="#138808"/><circle cx="12" cy="8" r="1.8" fill="none" stroke="#000080" stroke-width=".7"/></symbol>
+  <symbol id="f-vn" viewBox="0 0 24 16"><rect width="24" height="16" fill="#DA251D"/><use href="#star" x="7.5" y="3.5" width="9" height="9" fill="#FFFF00"/></symbol>
+  <symbol id="f-th" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="24" height="2.67" fill="#A51931"/><rect y="13.33" width="24" height="2.67" fill="#A51931"/><rect y="5.33" width="24" height="5.34" fill="#2D2A4A"/></symbol>
+  <symbol id="f-sg" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="24" height="8" fill="#ED2939"/><circle cx="6" cy="4" r="2.9" fill="#fff"/><circle cx="7.5" cy="4" r="2.5" fill="#ED2939"/><g fill="#fff"><circle cx="10.5" cy="2.3" r=".5"/><circle cx="12.4" cy="3.6" r=".5"/><circle cx="11.7" cy="5.8" r=".5"/><circle cx="9.3" cy="5.8" r=".5"/><circle cx="8.6" cy="3.6" r=".5"/></g></symbol>
+
+  <symbol id="f-ae" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect width="24" height="5.33" fill="#00732F"/><rect y="10.67" width="24" height="5.33" fill="#000"/><rect width="6" height="16" fill="#FF0000"/></symbol>
+  <symbol id="f-sa" viewBox="0 0 24 16"><rect width="24" height="16" fill="#006C35"/><g stroke="#fff" fill="none"><path d="M5 6.4h14" stroke-width=".9"/><path d="M6 4.6c1.4.9 2.9.9 4.3 0M12 4.6c1.4.9 2.9.9 4.3 0" stroke-width=".7"/><path d="M5.5 10.4h13" stroke-width="1.1"/><path d="M18.5 10.4l-1.6-1.2" stroke-width="1.1"/></g></symbol>
+  <symbol id="f-il" viewBox="0 0 24 16"><rect width="24" height="16" fill="#fff"/><rect y="2" width="24" height="1.9" fill="#0038B8"/><rect y="12.1" width="24" height="1.9" fill="#0038B8"/><g fill="none" stroke="#0038B8" stroke-width=".8"><path d="M12 4.9l2.5 4.3h-5z"/><path d="M12 11.1L9.5 6.8h5z"/></g></symbol>
+  <symbol id="f-qa" viewBox="0 0 24 16"><rect width="24" height="16" fill="#8A1538"/><path d="M0 0h7l2.4 1.33L7 2.67l2.4 1.33L7 5.33l2.4 1.34L7 8l2.4 1.33L7 10.67l2.4 1.33L7 13.33l2.4 1.34L7 16H0z" fill="#fff"/></symbol>
+
+  <symbol id="f-au" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><use href="#uj" width="12" height="8"/><use href="#star" x="3.6" y="9.4" width="4.8" height="4.8" fill="#fff"/><g fill="#fff"><circle cx="17.4" cy="3.4" r=".75"/><circle cx="20.2" cy="6.6" r=".65"/><circle cx="17" cy="9.6" r=".65"/><circle cx="20.4" cy="11.8" r=".6"/><circle cx="18.6" cy="7.6" r=".4"/></g></symbol>
+  <symbol id="f-nz" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><use href="#uj" width="12" height="8"/><g fill="#C8102E" stroke="#fff" stroke-width=".45"><circle cx="19.6" cy="3.6" r=".8"/><circle cx="21" cy="8.2" r=".7"/><circle cx="17.2" cy="6.4" r=".7"/><circle cx="18.8" cy="11.6" r=".8"/></g></symbol>
+</defs></svg>
+
+<!-- ─────────── ШАПКА ─────────── -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="logo" href="#top" aria-label="На главную">
+      <!-- Положите свой логотип рядом с index.html под именем logo.png
+           (имя задаётся в CONFIG.logo в script.js).
+           Пока файла нет — показывается запасной векторный знак. -->
+      <img class="logo__mark" alt="" data-logo hidden>
+      <svg class="logo__mark" data-logo-fb aria-hidden="true" focusable="false"><use href="#logo-mark"/></svg>
+      <span class="logo__txt" data-cfg="company">Global Pass</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#vizy">Визы</a>
+      <a href="#strany">Страны</a>
+      <a href="#kak">Как работаем</a>
+      <a href="#ceny">Цены</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#kontakty">Контакты</a>
+      <a class="nav__tel" href="tel:+77761357484" data-cfg-tel>+7 776 135 74 84</a>
+    </nav>
+
+    <div class="hdr__act">
+      <a class="hdr__tel" href="tel:+77761357484" data-cfg-tel>+7 776 135 74 84</a>
+      <a class="btn btn--wa btn--sm" href="#" data-wa>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.1c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.23-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.14-.19-1.12-1.49-1.12-2.84s.71-2.02.96-2.29c.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.61-.07.16-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.33.07.12.07.68-.18 1.36z"/></svg>
+        WhatsApp
+      </a>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ─────────── ГЕРОЙ ─────────── -->
+<section class="hero">
+  <div class="hero__guilloche" aria-hidden="true"></div>
+
+  <!-- Тематический фон: маршруты перелётов во всю ширину + глобус с
+       меридианами, перекликающийся с логотипом. Чистый SVG, ни одного запроса. -->
+  <div class="hero__bg" aria-hidden="true">
+    <svg class="hero__routes" viewBox="0 0 1440 800" fill="none" preserveAspectRatio="xMidYMid slice">
+      <g class="hg__route">
+        <path d="M-60 300C280 150 660 220 1500 90"/>
+        <path d="M-60 640C300 460 720 500 1500 250"/>
+        <path d="M-60 820C400 690 860 600 1500 450"/>
+      </g>
+      <g class="hg__pin">
+        <circle cx="176" cy="222" r="5"/><circle cx="742" cy="212" r="4"/>
+        <circle cx="252" cy="530" r="5"/><circle cx="1010" cy="404" r="4"/>
+        <circle cx="596" cy="654" r="4"/>
+      </g>
+    </svg>
+
+    <svg class="hero__globe" viewBox="0 0 720 720" fill="none">
+      <circle class="hg__rim" cx="360" cy="360" r="300"/>
+      <g class="hg__grid">
+        <path d="M267.3 645.3H452.7"/>
+        <path d="M183.7 602.7H536.3"/>
+        <path d="M117.3 536.3H602.7"/>
+        <path d="M74.7 452.7H645.3"/>
+        <path d="M60.0 360.0H660.0"/>
+        <path d="M74.7 267.3H645.3"/>
+        <path d="M117.3 183.7H602.7"/>
+        <path d="M183.7 117.3H536.3"/>
+        <path d="M267.3 74.7H452.7"/>
+        <ellipse cx="360" cy="360" rx="277.2" ry="300"/>
+        <ellipse cx="360" cy="360" rx="212.1" ry="300"/>
+        <ellipse cx="360" cy="360" rx="114.8" ry="300"/>
+        <path d="M360 60V660"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wrap hero__in">
+
+    <div class="hero__copy">
+      <p class="eyebrow">Визовое сопровождение под ключ</p>
+      <h1 class="hero__h1">Виза в 40+ стран<br>от 7 дней —<br><em>одобрение 74%</em></h1>
+      <p class="hero__lead">
+        Берём процесс на себя целиком: подбираем тип визы, собираем документы, заполняем
+        анкету и записываем на подачу. Если откажут из-за нашей ошибки — готовим повторный
+        пакет за свой счёт. Начать можно сегодня: консультация бесплатная и занимает 15 минут.
+      </p>
+
+      <ul class="hero__pts">
+        <li>Оцениваем шансы честно — если откажут, скажем сразу</li>
+        <li>Работаем со сложными случаями и прошлыми отказами</li>
+        <li>Фиксируем стоимость в договоре до начала работы</li>
+      </ul>
+
+      <div class="hero__cta">
+        <a class="btn btn--foil" href="#zayavka">Получить консультацию</a>
+        <a class="btn btn--wa" href="#" data-wa>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.1c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.23-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.14-.19-1.12-1.49-1.12-2.84s.71-2.02.96-2.29c.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.61-.07.16-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.33.07.12.07.68-.18 1.36z"/></svg>
+          Написать в WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Карточка формы -->
+    <div class="hero__form" id="zayavka">
+      <div class="fcard" id="fcard">
+        <div class="fcard__head">
+          <p class="fcard__label">Заявка на визу</p>
+          <h2 class="fcard__title">Бесплатная консультация</h2>
+          <p class="fcard__sub">Ответим в WhatsApp в течение 15 минут в рабочее время.</p>
+        </div>
+
+        <form class="form" id="leadForm" novalidate>
+          <div class="field">
+            <label for="f-name">Как вас зовут</label>
+            <input type="text" id="f-name" name="name" autocomplete="name" placeholder="Иван Иванов" required>
+            <p class="field__err" id="err-name" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-phone">Телефон</label>
+            <input type="tel" id="f-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+            <p class="field__err" id="err-phone" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-country">Куда нужна виза</label>
+            <select id="f-country" name="country" required>
+              <option value="" selected disabled>Выберите страну</option>
+              <optgroup label="Шенген и Европа">
+                <option>Германия</option><option>Франция</option><option>Италия</option>
+                <option>Испания</option><option>Греция</option><option>Чехия</option>
+                <option>Польша</option><option>Нидерланды</option><option>Великобритания</option>
+              </optgroup>
+              <optgroup label="Америка">
+                <option>США</option><option>Канада</option><option>Мексика</option><option>Бразилия</option>
+              </optgroup>
+              <optgroup label="Азия">
+                <option>Китай</option><option>Япония</option><option>Южная Корея</option>
+                <option>Индия</option><option>Вьетнам</option><option>Таиланд</option>
+              </optgroup>
+              <optgroup label="Ближний Восток и другие">
+                <option>ОАЭ</option><option>Саудовская Аравия</option><option>Израиль</option>
+                <option>Австралия</option><option>Новая Зеландия</option>
+              </optgroup>
+              <option value="Пока не определился">Пока не определился</option>
+            </select>
+            <p class="field__err" id="err-country" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="f-note">Коротко о ситуации <span class="field__opt">— необязательно</span></label>
+            <textarea id="f-note" name="note" rows="2" placeholder="Например: были отказы, еду с семьёй, нужно срочно"></textarea>
+          </div>
+
+          <div class="check">
+            <input type="checkbox" id="f-agree" name="agree" required>
+            <label for="f-agree">Согласен на обработку персональных данных и <a href="#" target="_blank" rel="noopener">политику конфиденциальности</a></label>
+          </div>
+          <p class="field__err" id="err-agree" hidden></p>
+
+          <button class="btn btn--foil btn--full" type="submit">Отправить заявку в WhatsApp</button>
+
+          <p class="form__note">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1l5.5 2.2v4.1c0 3.4-2.3 6.5-5.5 7.6-3.2-1.1-5.5-4.2-5.5-7.6V3.2L8 1zm2.7 4.6L7.2 9.1 5.3 7.2l-1 1 2.9 2.9 4.5-4.5-1-1z"/></svg>
+            Не передаём данные третьим лицам и не звоним без спроса
+          </p>
+        </form>
+
+        <!-- Экран «Спасибо» -->
+        <div class="thanks" id="thanks" hidden>
+          <div class="stamp" id="stamp" aria-hidden="true">
+            <span class="stamp__top">ЗАЯВКА</span>
+            <span class="stamp__mid">ПРИНЯТА</span>
+            <span class="stamp__btm">CONSULTATION · 15 MIN</span>
+          </div>
+          <h3>Заявка принята</h3>
+          <p>Мы открыли WhatsApp с вашим сообщением — осталось нажать «Отправить». Если окно не открылось, нажмите кнопку ниже.</p>
+          <a class="btn btn--wa btn--full" href="#" id="thanksWa">Открыть WhatsApp</a>
+          <button class="btn btn--ghost btn--full" type="button" id="againBtn">Отправить ещё одну заявку</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MRZ-полоса -->
+  <div class="mrz" aria-label="Показатели работы">
+    <div class="wrap mrz__in">
+      <div class="mrz__i"><b>4200+</b><span>ВИЗ&lt;&lt;ОФОРМЛЕНО</span></div>
+      <div class="mrz__i"><b>74%</b><span>ОДОБРЕНИЕ&lt;&lt;ЗАЯВОК</span></div>
+      <div class="mrz__i"><b>40+</b><span>СТРАН&lt;&lt;В&lt;&lt;РАБОТЕ</span></div>
+      <div class="mrz__i"><b>9 лет</b><span>НА&lt;&lt;РЫНКЕ</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── ТИПЫ ВИЗ ─────────── -->
+<section class="sec" id="vizy">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--dark">Что оформляем</p>
+    <h2 class="sec__h2">Виза под вашу цель поездки</h2>
+    <p class="sec__lead">От типа визы зависит и пакет документов, и вероятность одобрения. Подберём тот, который вам действительно подходит.</p>
+
+    <div class="grid grid--3">
+      <article class="card reveal">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 21 12 21s-3.8-2.6-3.8-9S9.5 3 12 3z"/></svg>
+        <h3>Туристическая</h3>
+        <p>Отпуск, поездка к друзьям, событие за рубежом. Помогаем показать цель поездки и связь с родиной так, чтобы вопросов не возникло.</p>
+      </article>
+      <article class="card reveal">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3 8h18v12H3zM8 8V6a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg>
+        <h3>Рабочая</h3>
+        <p>Контракт, приглашение работодателя, разрешение на работу. Проверяем документы компании и сопровождаем весь путь до выдачи.</p>
+      </article>
+      <article class="card reveal">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 4L2 9l10 5 10-5-10-5zM6 11.5V17c0 1.4 2.7 3 6 3s6-1.6 6-3v-5.5"/></svg>
+        <h3>Студенческая</h3>
+        <p>Учёба в вузе, языковые курсы, стажировка. Готовим финансовое обоснование и мотивационное письмо вместе с вами.</p>
+      </article>
+      <article class="card reveal">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16v13H4zM9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M4 12h16"/></svg>
+        <h3>Бизнес</h3>
+        <p>Переговоры, выставки, открытие компании. Работаем с приглашающей стороной и корректно оформляем деловую переписку.</p>
+      </article>
+      <article class="card reveal">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 2.7-5 6-5s6 2 6 5M17 8.5a2.5 2.5 0 100-5M21 20c0-2.3-1.5-4-3.8-4.6"/></svg>
+        <h3>Воссоединение семьи</h3>
+        <p>Переезд к супругу, родителям или детям. Собираем доказательства родства и разбираемся с требованиями конкретной страны.</p>
+      </article>
+      <article class="card reveal">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 21V8l7-5 7 5v13M9 21v-6h6v6M4 21h16"/></svg>
+        <h3>ВНЖ и долгосрочные</h3>
+        <p>Digital nomad, финансово независимое лицо, ВНЖ через работу или учёбу. Считаем требования по доходу и срокам заранее.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── СТРАНЫ ─────────── -->
+<section class="sec sec--alt" id="strany">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--dark">География</p>
+    <h2 class="sec__h2">Работаем с 40+ странами</h2>
+    <p class="sec__lead">Не нашли нужную в списке — напишите. Мы оформляем визы и в те страны, которых здесь нет.</p>
+
+    <div class="chips" role="group" aria-label="Фильтр по регионам">
+      <button class="chip is-on" type="button" data-filter="all">Все</button>
+      <button class="chip" type="button" data-filter="eu">Шенген и Европа</button>
+      <button class="chip" type="button" data-filter="am">Америка</button>
+      <button class="chip" type="button" data-filter="as">Азия</button>
+      <button class="chip" type="button" data-filter="me">Ближний Восток</button>
+      <button class="chip" type="button" data-filter="oc">Океания</button>
+    </div>
+
+    <ul class="ctry" id="ctryList">
+      <li data-reg="eu"><span><svg class="flag" aria-hidden="true"><use href="#f-de"/></svg>Германия</span><b>от 14 дней</b></li>
+      <li data-reg="eu"><span><svg class="flag" aria-hidden="true"><use href="#f-fr"/></svg>Франция</span><b>от 10 дней</b></li>
+      <li data-reg="eu"><span><svg class="flag" aria-hidden="true"><use href="#f-it"/></svg>Италия</span><b>от 10 дней</b></li>
+      <li data-reg="eu"><span><svg class="flag" aria-hidden="true"><use href="#f-es"/></svg>Испания</span><b>от 12 дней</b></li>
+      <li data-reg="eu"><span><svg class="flag" aria-hidden="true"><use href="#f-gr"/></svg>Греция</span><b>от 7 дней</b></li>
+      <li data-reg="eu"><span><svg class="flag" aria-hidden="true"><use href="#f-cz"/></svg>Чехия</span><b>от 14 дней</b></li>
+      <li data-reg="eu"><span><svg class="flag" aria-hidden="true"><use href="#f-pl"/></svg>Польша</span><b>от 14 дней</b></li>
+      <li data-reg="eu"><span><svg class="flag" aria-hidden="true"><use href="#f-nl"/></svg>Нидерланды</span><b>от 12 дней</b></li>
+      <li data-reg="eu"><span><svg class="flag" aria-hidden="true"><use href="#f-pt"/></svg>Португалия</span><b>от 15 дней</b></li>
+      <li data-reg="eu"><span><svg class="flag" aria-hidden="true"><use href="#f-gb"/></svg>Великобритания</span><b>от 21 дня</b></li>
+      <li data-reg="eu"><span><svg class="flag" aria-hidden="true"><use href="#f-ch"/></svg>Швейцария</span><b>от 15 дней</b></li>
+      <li data-reg="eu"><span><svg class="flag" aria-hidden="true"><use href="#f-at"/></svg>Австрия</span><b>от 12 дней</b></li>
+      <li data-reg="am"><span><svg class="flag" aria-hidden="true"><use href="#f-us"/></svg>США</span><b>индивидуально</b></li>
+      <li data-reg="am"><span><svg class="flag" aria-hidden="true"><use href="#f-ca"/></svg>Канада</span><b>от 30 дней</b></li>
+      <li data-reg="am"><span><svg class="flag" aria-hidden="true"><use href="#f-mx"/></svg>Мексика</span><b>от 7 дней</b></li>
+      <li data-reg="am"><span><svg class="flag" aria-hidden="true"><use href="#f-br"/></svg>Бразилия</span><b>от 14 дней</b></li>
+      <li data-reg="am"><span><svg class="flag" aria-hidden="true"><use href="#f-ar"/></svg>Аргентина</span><b>от 14 дней</b></li>
+      <li data-reg="as"><span><svg class="flag" aria-hidden="true"><use href="#f-cn"/></svg>Китай</span><b>от 7 дней</b></li>
+      <li data-reg="as"><span><svg class="flag" aria-hidden="true"><use href="#f-jp"/></svg>Япония</span><b>от 10 дней</b></li>
+      <li data-reg="as"><span><svg class="flag" aria-hidden="true"><use href="#f-kr"/></svg>Южная Корея</span><b>от 10 дней</b></li>
+      <li data-reg="as"><span><svg class="flag" aria-hidden="true"><use href="#f-in"/></svg>Индия</span><b>от 5 дней</b></li>
+      <li data-reg="as"><span><svg class="flag" aria-hidden="true"><use href="#f-vn"/></svg>Вьетнам</span><b>от 3 дней</b></li>
+      <li data-reg="as"><span><svg class="flag" aria-hidden="true"><use href="#f-th"/></svg>Таиланд</span><b>от 5 дней</b></li>
+      <li data-reg="as"><span><svg class="flag" aria-hidden="true"><use href="#f-sg"/></svg>Сингапур</span><b>от 7 дней</b></li>
+      <li data-reg="me"><span><svg class="flag" aria-hidden="true"><use href="#f-ae"/></svg>ОАЭ</span><b>от 3 дней</b></li>
+      <li data-reg="me"><span><svg class="flag" aria-hidden="true"><use href="#f-sa"/></svg>Саудовская Аравия</span><b>от 5 дней</b></li>
+      <li data-reg="me"><span><svg class="flag" aria-hidden="true"><use href="#f-il"/></svg>Израиль</span><b>от 10 дней</b></li>
+      <li data-reg="me"><span><svg class="flag" aria-hidden="true"><use href="#f-qa"/></svg>Катар</span><b>от 5 дней</b></li>
+      <li data-reg="oc"><span><svg class="flag" aria-hidden="true"><use href="#f-au"/></svg>Австралия</span><b>от 21 дня</b></li>
+      <li data-reg="oc"><span><svg class="flag" aria-hidden="true"><use href="#f-nz"/></svg>Новая Зеландия</span><b>от 21 дня</b></li>
+    </ul>
+    <p class="ctry__none" id="ctryNone" hidden>В этом регионе пока ничего не показываем — выберите другой фильтр.</p>
+
+    <div class="ctry__cta">
+      <p>Вашей страны нет в списке?</p>
+      <a class="btn btn--wa" href="#" data-wa>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.1c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.23-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.14-.19-1.12-1.49-1.12-2.84s.71-2.02.96-2.29c.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.61-.07.16-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.33.07.12.07.68-.18 1.36z"/></svg>
+        Спросить в WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── КАК РАБОТАЕМ ─────────── -->
+<section class="sec sec--dark" id="kak">
+  <div class="wrap">
+    <p class="eyebrow">Порядок работы</p>
+    <h2 class="sec__h2">Четыре шага до отметки в паспорте</h2>
+
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step__n">01</span>
+        <h3>Консультация</h3>
+        <p>Разбираем вашу ситуацию: цель поездки, прошлые визы и отказы, состав семьи. Честно называем шансы и подбираем тип визы.</p>
+        <span class="step__t">15–30 минут</span>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">02</span>
+        <h3>Документы</h3>
+        <p>Даём точный список под вашу страну и случай. Проверяем каждую справку, заполняем анкету и готовим сопроводительные письма.</p>
+        <span class="step__t">3–7 дней</span>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">03</span>
+        <h3>Запись и подача</h3>
+        <p>Ловим слот в визовом центре, готовим вас к собеседованию, если оно нужно. Вы приходите с готовым делом и знаете, что отвечать.</p>
+        <span class="step__t">1 день</span>
+      </li>
+      <li class="step reveal">
+        <span class="step__n">04</span>
+        <h3>Виза на руках</h3>
+        <p>Отслеживаем статус и сообщаем о каждом изменении. Забираем паспорт и проверяем, что в визе нет ошибок в датах и данных.</p>
+        <span class="step__t">по срокам консульства</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ─────────── ПОЧЕМУ МЫ ─────────── -->
+<section class="sec" id="pochemu">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--dark">Почему к нам</p>
+    <h2 class="sec__h2">Что вы получаете, кроме визы</h2>
+
+    <div class="grid grid--3">
+      <article class="card card--flat reveal">
+        <h3>Честная оценка шансов</h3>
+        <p>Если по вашим документам откажут, мы скажем это на консультации, а не после оплаты. Иногда правильный ответ — «подождите три месяца».</p>
+      </article>
+      <article class="card card--flat reveal">
+        <h3>Фиксированная цена</h3>
+        <p>Стоимость закрепляем в договоре до начала работы. Консульский сбор и услуги визового центра всегда показываем отдельной строкой.</p>
+      </article>
+      <article class="card card--flat reveal">
+        <h3>Один менеджер до конца</h3>
+        <p>С вами работает один человек, а не отдел. Он знает вашу историю и на связи в WhatsApp, а не только по телефону в рабочие часы.</p>
+      </article>
+      <article class="card card--flat reveal">
+        <h3>Опыт со сложными кейсами</h3>
+        <p>Прошлые отказы, судимости, самозанятость без официального дохода, поездка с несовершеннолетними — знаем, как это подавать.</p>
+      </article>
+      <article class="card card--flat reveal">
+        <h3>Актуальные требования</h3>
+        <p>Правила консульств меняются, и список из интернета часто устарел. Мы сверяем требования перед каждой подачей.</p>
+      </article>
+      <article class="card card--flat reveal">
+        <h3>Повторная подача бесплатно</h3>
+        <p>Если отказ произошёл по нашей ошибке в документах, готовим повторный пакет за свой счёт. Условие прописано в договоре.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── КЕЙСЫ ─────────── -->
+<section class="sec sec--alt" id="keysy">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--dark">Отзывы клиентов</p>
+    <h2 class="sec__h2">Как это выглядит на практике</h2>
+
+    <div class="grid grid--3">
+      <article class="rev reveal">
+        <div class="rev__top"><span class="rev__c">Германия</span><span class="rev__s">выдана за 12 дней</span></div>
+        <p>«До этого получила отказ, подавая самостоятельно, и была уверена, что теперь всё. Здесь разобрали, что не так было с финансами, переделали пакет — визу дали на год.»</p>
+        <footer><b>Анна К.</b><span>рабочая виза</span></footer>
+      </article>
+      <article class="rev reveal">
+        <div class="rev__top"><span class="rev__c">США</span><span class="rev__s">выдана с первой подачи</span></div>
+        <p>«Больше всего боялся собеседования. Со мной проговорили все вопросы, включая неудобные. На интервью не было ни одного, к которому я не был бы готов.»</p>
+        <footer><b>Тимур С.</b><span>туристическая виза</span></footer>
+      </article>
+      <article class="rev reveal">
+        <div class="rev__top"><span class="rev__c">Испания</span><span class="rev__s">выдана за 9 дней</span></div>
+        <p>«Ехали всей семьёй с двумя детьми, документов набралось на папку. Мне прислали список, я просто собрала по нему — всё остальное сделали сами.»</p>
+        <footer><b>Марина Л.</b><span>виза для семьи</span></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── ЦЕНЫ ─────────── -->
+<section class="sec" id="ceny">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--dark">Стоимость</p>
+    <h2 class="sec__h2">Прозрачные пакеты</h2>
+    <p class="sec__lead">Цены указаны за услуги агентства. Консульский сбор и сбор визового центра оплачиваются отдельно — их точную сумму назовём на консультации. Сама консультация бесплатная.</p>
+
+    <div class="grid grid--3 tiers">
+      <article class="tier reveal">
+        <span class="tier__cty">США</span>
+        <h3>Студенческая виза</h3>
+        <p class="tier__p"><i>от</i> <span>$800</span></p>
+        <p class="tier__d">Учёба в университете, колледже или на языковых курсах по визе F-1.</p>
+        <ul class="tier__l">
+          <li>Проверка формы I-20 от учебного заведения</li>
+          <li>Оплата сбора SEVIS и анкета DS-160</li>
+          <li>Финансовое обоснование учёбы</li>
+          <li>Репетиция интервью в консульстве</li>
+        </ul>
+        <a class="btn btn--ghost btn--full" href="#zayavka">Оставить заявку</a>
+      </article>
+
+      <article class="tier tier--hot reveal">
+        <span class="tier__badge">Оформляем чаще всего</span>
+        <span class="tier__cty">США</span>
+        <h3>Туристическая виза</h3>
+        <p class="tier__p"><i>от</i> <span>$550</span></p>
+        <p class="tier__d">Отпуск, поездка к родственникам или деловой визит по визе B1/B2.</p>
+        <ul class="tier__l">
+          <li>Заполнение анкеты DS-160</li>
+          <li>Запись на собеседование</li>
+          <li>Подготовка доказательств связей с родиной</li>
+          <li>Репетиция интервью в консульстве</li>
+        </ul>
+        <a class="btn btn--foil btn--full" href="#zayavka">Оставить заявку</a>
+      </article>
+
+      <article class="tier reveal">
+        <span class="tier__cty">Шенген</span>
+        <h3>Виза в Европу</h3>
+        <p class="tier__p"><i>от</i> <span>$130</span></p>
+        <p class="tier__d">Любая из стран Шенгена. Подберём консульство, где выше шанс и короче срок.</p>
+        <ul class="tier__l">
+          <li>Выбор страны подачи под ваш маршрут</li>
+          <li>Анкета, страховка и брони</li>
+          <li>Запись в визовый центр</li>
+          <li>Сопровождение до выдачи</li>
+        </ul>
+        <a class="btn btn--ghost btn--full" href="#zayavka">Оставить заявку</a>
+      </article>
+
+      <article class="tier reveal">
+        <span class="tier__cty">Канада</span>
+        <h3>Гостевая виза</h3>
+        <p class="tier__p"><i>от</i> <span>$325</span></p>
+        <p class="tier__d">Visitor visa для туризма, визита к близким или деловой поездки.</p>
+        <ul class="tier__l">
+          <li>Онлайн-подача через личный кабинет IRCC</li>
+          <li>Сопроводительное и финансовые документы</li>
+          <li>Запись на сдачу биометрии</li>
+          <li>Отслеживание статуса до решения</li>
+        </ul>
+        <a class="btn btn--ghost btn--full" href="#zayavka">Оставить заявку</a>
+      </article>
+
+      <article class="tier reveal">
+        <span class="tier__cty">Великобритания</span>
+        <h3>Гостевая виза</h3>
+        <p class="tier__p"><i>от</i> <span>$280</span></p>
+        <p class="tier__d">Standard Visitor — туризм, гости, переговоры и короткие курсы.</p>
+        <ul class="tier__l">
+          <li>Заполнение онлайн-заявления</li>
+          <li>Подготовка и загрузка пакета документов</li>
+          <li>Запись в визовый центр VFS</li>
+          <li>Отслеживание статуса до решения</li>
+        </ul>
+        <a class="btn btn--ghost btn--full" href="#zayavka">Оставить заявку</a>
+      </article>
+
+      <article class="tier reveal">
+        <span class="tier__cty">Австралия</span>
+        <h3>Гостевая виза</h3>
+        <p class="tier__p"><i>от</i> <span>$325</span></p>
+        <p class="tier__d">Visitor visa (subclass 600) для туризма и визита к родственникам.</p>
+        <ul class="tier__l">
+          <li>Онлайн-подача через ImmiAccount</li>
+          <li>Пакет документов и переводы</li>
+          <li>Медицинские требования, если понадобятся</li>
+          <li>Отслеживание статуса до решения</li>
+        </ul>
+        <a class="btn btn--ghost btn--full" href="#zayavka">Оставить заявку</a>
+      </article>
+    </div>
+
+    <div class="ctry__cta">
+      <p>Нужна другая страна или горят сроки?<br><span>Посчитаем стоимость под вашу ситуацию — консультация бесплатная.</span></p>
+      <a class="btn btn--wa" href="#" data-wa>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.1c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.23-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.14-.19-1.12-1.49-1.12-2.84s.71-2.02.96-2.29c.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.61-.07.16-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.33.07.12.07.68-.18 1.36z"/></svg>
+        Узнать стоимость
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── FAQ ─────────── -->
+<section class="sec sec--alt" id="faq">
+  <div class="wrap wrap--narrow">
+    <p class="eyebrow eyebrow--dark">Частые вопросы</p>
+    <h2 class="sec__h2">Отвечаем заранее</h2>
+
+    <div class="faq">
+      <details>
+        <summary>Вы гарантируете, что визу одобрят?</summary>
+        <div class="faq__b"><p>Нет, и никто не может — решение принимает консульство, а не агентство. Мы отвечаем за то, что зависит от нас: документы будут полными, корректными и поданными вовремя. Если по нашей ошибке в пакете придёт отказ, повторную подачу готовим за свой счёт.</p></div>
+      </details>
+      <details>
+        <summary>У меня уже был отказ. Есть смысл пробовать снова?</summary>
+        <div class="faq__b"><p>Чаще всего да. Отказ сам по себе не закрывает дорогу — важно понять его причину и устранить её. На консультации разберём формулировку из отказа и скажем, что именно нужно изменить и сколько ждать до новой подачи.</p></div>
+      </details>
+      <details>
+        <summary>Нужно ли приезжать к вам в офис?</summary>
+        <div class="faq__b"><p>Необязательно. Весь процесс можно пройти удалённо: документы принимаем сканами, анкету заполняем сами, оригиналы вы забираете с собой на подачу. Но если вам спокойнее лично — приезжайте, адрес и время работы указаны в разделе «Контакты».</p></div>
+      </details>
+      <details>
+        <summary>Сколько стоит виза целиком?</summary>
+        <div class="faq__b"><p>Итог складывается из трёх частей: услуги агентства, консульский сбор и сбор визового центра. Первую мы фиксируем в договоре, две другие устанавливает страна — их сумму назовём на консультации по вашему направлению.</p></div>
+      </details>
+      <details>
+        <summary>Что делать, если поездка горит?</summary>
+        <div class="faq__b"><p>Напишите в WhatsApp и укажите дату вылета. Посмотрим ближайшие свободные слоты и скажем, реально ли успеть. Если по срокам не проходим, предложим варианты: другой визовый центр, другую страну подачи или перенос дат.</p></div>
+      </details>
+      <details>
+        <summary>Как вы работаете с моими документами?</summary>
+        <div class="faq__b"><p>Сканы храним только до окончания работы по вашей визе, потом удаляем. Мы не передаём данные третьим лицам, кроме консульства и визового центра, куда подаётся ваше дело. Оригиналы всегда остаются у вас.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── ФИНАЛЬНЫЙ CTA ─────────── -->
+<section class="cta">
+  <div class="cta__guilloche" aria-hidden="true"></div>
+  <div class="wrap wrap--narrow cta__in">
+    <h2>Начните с бесплатной консультации</h2>
+    <p>Пятнадцать минут разговора сэкономят вам недели чтения форумов. Расскажите, куда собираетесь, — остальное объясним мы.</p>
+    <div class="cta__btns">
+      <a class="btn btn--foil" href="#zayavka">Оставить заявку</a>
+      <a class="btn btn--wa" href="#" data-wa>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.1c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.23-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.14-.19-1.12-1.49-1.12-2.84s.71-2.02.96-2.29c.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.61-.07.16-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.33.07.12.07.68-.18 1.36z"/></svg>
+        Написать в WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── КОНТАКТЫ + КАРТА ─────────── -->
+<section class="sec" id="kontakty">
+  <div class="wrap">
+    <p class="eyebrow eyebrow--dark">Контакты</p>
+    <h2 class="sec__h2">Как нас найти</h2>
+
+    <div class="cont">
+      <div class="cont__info">
+        <dl>
+          <div><dt>Адрес</dt><dd data-cfg="address">г. Алматы, ул. Каныша Сатпаева, 30/8, ЖК «Тенгиз Тауэрс», офис 137, 4 этаж</dd></div>
+          <div><dt>Часы работы</dt><dd data-cfg="hours">Ежедневно 10:00–19:00, без выходных</dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+77761357484" data-cfg-tel>+7 776 135 74 84</a></dd></div>
+          <div><dt>Почта</dt><dd><a href="mailto:islamr2d2@gmail.com" data-cfg-mail>islamr2d2@gmail.com</a></dd></div>
+        </dl>
+        <a class="btn btn--wa btn--full" href="#" data-wa>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.1c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.23-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.14-.19-1.12-1.49-1.12-2.84s.71-2.02.96-2.29c.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.61-.07.16-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.33.07.12.07.68-.18 1.36z"/></svg>
+          Написать в WhatsApp
+        </a>
+      </div>
+
+      <!-- Карта 2ГИС. src подставляется скриптом при подходе к секции,
+           чтобы тяжёлый виджет не тормозил первую отрисовку страницы. -->
+      <div class="map" id="map">
+        <iframe
+          data-src="https://widgets.2gis.com/widget?type=firmsonmap&amp;options=%7B%22pos%22%3A%7B%22lat%22%3A43.234172%2C%22lon%22%3A76.921217%2C%22zoom%22%3A16%7D%2C%22opt%22%3A%7B%22city%22%3A%22almaty%22%7D%2C%22org%22%3A%2270000001114973052%22%7D"
+          title="Офис Global Pass на карте 2ГИС"
+          loading="lazy" allowfullscreen></iframe>
+        <div class="map__ph" id="mapPh">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <p class="map__addr" data-cfg="address">г. Алматы, ул. Каныша Сатпаева, 30/8, ЖК «Тенгиз Тауэрс», офис 137, 4 этаж</p>
+          <p class="map__hint">Здесь появится карта 2ГИС</p>
+          <a class="btn btn--ghost" href="https://2gis.ru" target="_blank" rel="noopener" id="map2gisLink">Открыть в 2ГИС</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ─────────── ФУТЕР ─────────── -->
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div class="ftr__brand">
+      <span class="ftr__logo">
+        <img class="logo__mark" alt="" data-logo hidden>
+        <svg class="logo__mark" data-logo-fb aria-hidden="true" focusable="false"><use href="#logo-mark"/></svg>
+        <span class="logo__txt" data-cfg="company">Global Pass</span>
+      </span>
+      <p>Визовое сопровождение для частных лиц и компаний. Не является государственным органом и не влияет на решение консульства.</p>
+    </div>
+    <nav class="ftr__nav" aria-label="Навигация в подвале">
+      <a href="#vizy">Визы</a>
+      <a href="#strany">Страны</a>
+      <a href="#kak">Как работаем</a>
+      <a href="#ceny">Цены</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <div class="ftr__legal">
+      <a href="#">Политика конфиденциальности</a>
+      <a href="#">Договор оферты</a>
+      <p>© <span id="year">2026</span> <span data-cfg="company">Global Pass</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Плавающая кнопка WhatsApp -->
+<a class="fab" href="#" data-wa aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.1c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.23-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.14-.19-1.12-1.49-1.12-2.84s.71-2.02.96-2.29c.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.61-.07.16-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.33.07.12.07.68-.18 1.36z"/></svg>
+</a>
+
+<!-- Липкая панель на мобильном -->
+<div class="mbar">
+  <a class="btn btn--foil" href="#zayavka">Оставить заявку</a>
+  <a class="btn btn--wa" href="#" data-wa aria-label="Написать в WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.1c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.23-3.3-.69-2.77-1.09-4.53-3.92-4.67-4.1-.14-.19-1.12-1.49-1.12-2.84s.71-2.02.96-2.29c.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.13.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.3.37-.42.5-.14.14-.29.29-.12.57.16.28.72 1.19 1.55 1.93 1.07.95 1.97 1.25 2.25 1.39.28.14.44.12.61-.07.16-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.33.07.12.07.68-.18 1.36z"/></svg>
+  </a>
+</div>
+
+<script type="application/ld+json" id="ldjson">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Global Pass",
+  "description": "Оформление и получение виз в 40+ стран: подбор типа визы, сбор документов, заполнение анкет, запись на подачу и сопровождение до выдачи.",
+  "telephone": "+7 776 135 74 84",
+  "email": "islamr2d2@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Каныша Сатпаева, 30/8, ЖК «Тенгиз Тауэрс», офис 137",
+    "addressLocality": "Алматы",
+    "addressCountry": "KZ"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 43.234172,
+    "longitude": 76.921217
+  },
+  "hasMap": "https://2gis.kz/almaty/firm/70000001114973052",
+  "openingHours": "Mo-Su 10:00-19:00",
+  "priceRange": "$$"
+}
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
