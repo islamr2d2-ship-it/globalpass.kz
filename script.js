@@ -62,8 +62,11 @@ if (ld) {
 
   const probe = new Image();
   probe.onload = () => {
-    imgs.forEach((el) => { el.src = CONFIG.logo; el.hidden = false; });
-    document.querySelectorAll('[data-logo-fb]').forEach((el) => { el.hidden = true; });
+    imgs.forEach((el) => { el.src = CONFIG.logo; el.removeAttribute('hidden'); });
+    // Именно setAttribute, а не el.hidden: свойство hidden есть у HTML-элементов,
+    // но не у SVG — присваивание молча создало бы JS-свойство, и запасной
+    // знак остался бы на экране рядом с настоящим логотипом.
+    document.querySelectorAll('[data-logo-fb]').forEach((el) => el.setAttribute('hidden', ''));
   };
   probe.src = CONFIG.logo;
 })();
