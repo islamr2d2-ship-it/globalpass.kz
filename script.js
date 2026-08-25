@@ -201,6 +201,23 @@ form.addEventListener('submit', (e) => {
 
   const url = waLink(message);
 
+  /* Отправляем заявку себе до открытия WhatsApp. Намеренно без await:
+     если дождаться ответа, window.open уйдёт из-под пользовательского клика
+     и его срежет блокировщик всплывающих окон. keepalive досылает запрос,
+     даже когда вкладка уже переключилась на WhatsApp. */
+  fetch('/api/lead', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    keepalive: true,
+    body: JSON.stringify({
+      name: form.elements.name.value.trim(),
+      phone: form.elements.phone.value,
+      country: form.elements.country.value,
+      note,
+      website: form.elements.website ? form.elements.website.value : '',
+    }),
+  }).catch(() => { /* заявка всё равно уйдёт через WhatsApp */ });
+
   // window.open вызывается синхронно в обработчике — иначе блокировщик всплывающих окон его срежет
   window.open(url, '_blank', 'noopener');
 

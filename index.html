@@ -257,7 +257,10 @@
           </div>
 
           <div class="field">
-            <label for="f-note">Коротко о ситуации <span class="field__opt">— необязательно</span></label>
+            <!-- Ловушка для спам-ботов: люди этого поля не видят, автозаполнялки его заполняют.
+               tabindex и autocomplete не дают на него попасть с клавиатуры и подставить данные. -->
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label for="f-note">Коротко о ситуации <span class="field__opt">— необязательно</span></label>
             <textarea id="f-note" name="note" rows="2" placeholder="Например: были отказы, еду с семьёй, нужно срочно"></textarea>
           </div>
 

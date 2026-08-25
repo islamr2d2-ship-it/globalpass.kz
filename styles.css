@@ -221,6 +221,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .form{display:grid;gap:15px}
 .field{display:grid;gap:6px}
 .field label{font-size:14px;font-weight:500;color:var(--t-dark)}
+/* Ловушка для ботов: убрана с экрана, но остаётся в форме */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+
 .field__opt{color:var(--t-mid);font-weight:400}
 .field input,.field select,.field textarea{
   width:100%;min-height:50px;padding:12px 14px;background:#fff;
